@@ -1538,11 +1538,9 @@ function reopenSelector(){
   document.getElementById('audienceOverlay').classList.remove('hidden');
 }
 (function initAudience(){
-  const saved = localStorage.getItem('sgp_manual_audience');
-  if(saved){
-    applyAudience(saved);
-    document.getElementById('audienceOverlay').classList.add('hidden');
-  }
+  // La pantalla de selección se muestra siempre al abrir el manual,
+  // sin importar la preferencia guardada de una visita anterior.
+  applyAudience('all');
 })();
 
 // Sidebar active-link highlighting on scroll
